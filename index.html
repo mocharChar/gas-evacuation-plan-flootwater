@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าเว็บของฉัน</title>
+</head>
+<body>
+
+    <h1>ข้อมูลจาก Google Apps Script</h1>
+    <div id="result">กำลังโหลดข้อมูล...</div>
+
+    <script>
+        // *** นำ Web App URL ของคุณมาใส่ในเครื่องหมายคำพูดด้านล่างนี้ ***
+        const gasUrl = "https://script.google.com/macros/s/AKfycbw-DyWjdIeNwmKXtswa5REDg59eVTixEH30iWIKl_dCqyGSIXFj2TxAPdUorN2rD8E28w/exec";
+
+        fetch(gasUrl, { redirect: "follow" })
+            .then(response => response.json())
+            .then(data => {
+                // สมมติว่า GAS ส่ง JSON กลับมาว่า { "message": "สวัสดีจาก GAS!" }
+                document.getElementById("result").innerText = data.message;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById("result").innerText = "เกิดข้อผิดพลาดในการดึงข้อมูล";
+            });
+    </script>
+
+</body>
+</html>
